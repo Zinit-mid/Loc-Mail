@@ -1,0 +1,6 @@
+__pycache__/
+*.zip
+*.cu
+*.moi
+cau_hinh.json*
+nhat_ky_xoa.csv

@@ -1,0 +1,44 @@
+﻿LỌC EMAIL – Gmail cá nhân + AI local (Ollama qwen3:14b)
+
+CHUẨN BỊ (1 lần)
+1. Giải nén cả thư mục.
+2. Bật Xác minh 2 bước cho tài khoản Google.
+3. Mở https://myaccount.google.com/apppasswords, tạo mật khẩu ứng dụng (16 chữ).
+4. Mở Ollama.
+
+CHẠY
+1. Bấm đúp chay.bat (cần Python 3 đã cài trên máy).
+2. Trang "1. Tài khoản": nhập Gmail và mật khẩu ứng dụng, bấm "Lưu và thử đăng nhập".
+3. Trang "2. Thư cần giữ": đánh dấu loại thư muốn giữ. "Ngân hàng: quảng cáo" để TRỐNG thì thư quảng cáo của ngân hàng được đề nghị xóa.
+4. Trang "3. Quét và xóa": bấm "Quét Hộp thư đến" (lần đầu để 200 thư).
+5. Xem danh sách, bấm ô ở cột "Xóa?" để tick / bỏ tick một thư.
+   Tick nhiều thư: bôi chọn (giữ Ctrl, Shift hoặc kéo chuột) rồi bấm "Tick thư đang bôi chọn" hoặc phím Cách.
+   "Tick tất cả" hoặc bấm tiêu đề cột "Xóa?": tick mọi thư đang hiện (app hỏi lại nếu có thư nên giữ).
+   Nên chọn một thư ngân hàng rồi bấm "Đây là ngân hàng của tôi" (làm với từng ngân hàng).
+6. Bấm "Chuyển ... thư vào Thùng rác".
+
+NÚT "ĐÂY LÀ NGÂN HÀNG CỦA TÔI"
+Với người gửi đã thêm, app chỉ đề nghị xóa thư mà AI chắc là quảng cáo. Ngân hàng có thể gửi bằng nhiều địa chỉ;
+muốn gồm cả, sửa dòng đó ở trang 2 thành tên miền (phần sau chữ @).
+Địa chỉ trong danh sách không chứng minh thư là thật. Không bấm link trong thư lạ.
+
+CẬP NHẬT
+Nút ở góc dưới bên phải. "Cập nhật": tải bản mới từ GitHub (github.com/Zinit-mid/Loc-Mail).
+"Cập nhật từ file zip...": chọn file LocEmail.zip mới. Cài đặt của bạn không mất. Bản cũ được giữ thành file .cu.
+
+LẤY LẠI THƯ
+Mở Gmail → Thùng rác → chọn thư → Chuyển tới Hộp thư đến. Gmail tự xóa hẳn sau khoảng 30 ngày.
+
+AN TOÀN
+- App không có lệnh xóa vĩnh viễn, không gửi thư, không mở link, không mở file đính kèm.
+- Khi quét, app không đổi trạng thái đã đọc.
+- AI chạy trên máy bạn. App chỉ kết nối tới Gmail, Ollama trên máy, và GitHub khi bạn bấm "Cập nhật".
+- AI có thể đoán sai: luôn xem danh sách trước khi bấm chuyển.
+- AI chỉ đọc phần đầu mỗi thư.
+
+GIỚI HẠN
+- Chỉ quét Hộp thư đến (gồm các tab Quảng cáo, Mạng xã hội trong Hộp thư đến). Không quét mục Spam.
+- Gmail xử lý theo từng thư, không theo cả cuộc trò chuyện.
+- "Thư từ người bạn từng gửi mail" xem 1000 thư đã gửi gần nhất.
+
+FILE DỮ LIỆU: %APPDATA%\LocEmail  (cau_hinh.json, nhat_ky_xoa.csv)

@@ -1,0 +1,28 @@
+# Đẩy lên main với PHIEN_BAN mới trong loc.py → chạy thử rồi tự đăng bản phát hành.
+name: Phát hành
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency: phat-hanh
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Chạy thử
+        run: |
+          python -m py_compile app.py loc.py cap_nhat.py
+          python thu/thu.py
+      - name: Đăng bản phát hành
+        run: |
+          V=$(python -c "import loc; print(loc.PHIEN_BAN)")
+          if gh release view "v$V" >/dev/null 2>&1; then echo "v$V đã có, bỏ qua"; exit 0; fi
+          python dong_goi.py
+          gh release create "v$V" LocEmail.zip --target "$GITHUB_SHA" --title "LocEmail $V" --notes "LocEmail $V"
